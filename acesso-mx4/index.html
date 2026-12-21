@@ -549,6 +549,11 @@
       document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
     });
 
+    // Exibe todas as videoaulas automaticamente no primeiro acesso.
+    searchInput.value = "";
+    filterSelect.value = "all";
+    renderCatalog();
+
     // ===== Certificado (gerado em canvas, sem janela pop-up) =====
     const CERT_W = 2000, CERT_H = 1414;
     const CERT_NAME_KEY = "mmp_cert_name";
