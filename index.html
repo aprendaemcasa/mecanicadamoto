@@ -92,6 +92,11 @@ footer{padding:30px 0 100px;color:var(--mu);font-size:13px;text-align:center;bor
 .sticky .p{font-weight:900;font-size:20px}.sticky .p small{display:block;font-size:11px;color:var(--mu);font-weight:600}
 .sticky .btn{width:auto;padding:13px 18px;font-size:14px;box-shadow:none}
 @media(min-width:900px){.sticky{display:none}}
+.hero-grid{grid-template-areas:"hl vsl" "rest vsl";align-items:start}.hl{grid-area:hl;align-self:end}.vsl{grid-area:vsl;align-self:center}.rest{grid-area:rest}
+.vsl-box{position:relative;width:100%;max-width:480px;margin:0 auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--or);box-shadow:0 0 0 6px rgba(255,122,26,.14),0 24px 60px rgba(0,0,0,.5)}
+.vsl-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-note{text-align:center;color:var(--mu);font-size:14px;font-weight:600;margin:12px 0 0}
+@media(max-width:860px){.hero-grid{grid-template-areas:"hl" "vsl" "rest";gap:18px}.hl{text-align:left}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.mock{max-width:250px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
 @media(max-width:560px){section{padding:44px 0}.g2,.aulas{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.card{padding:16px}.guar{grid-template-columns:1fr;text-align:center}.seal{margin:0 auto}.offer{padding:22px 16px}.price{font-size:46px}}
 </style>
@@ -101,9 +106,15 @@ footer{padding:30px 0 100px;color:var(--mu);font-size:13px;text-align:center;bor
 
 <section class="hero">
  <div class="wrap hero-grid">
-  <div>
+  <div class="hl">
    <span class="kicker">Mecânica da Moto Popular</span>
    <h1>Pare de pagar oficina por <em>serviço de 10 minutos</em></h1>
+  </div>
+  <div class="vsl">
+   <div class="vsl-box"><iframe src="https://player.mediadelivery.net/embed/849087/7d6bb948-cb9e-48b7-bdb2-96a9b9a0ebdb?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=true&amp;responsive=true" loading="eager" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen title="Veja como funciona a Mecânica da Moto Popular"></iframe></div>
+   <p class="vsl-note">🔊 Aperte o play e veja o que você vai aprender</p>
+  </div>
+  <div class="rest">
    <p class="lead">A manutenção da sua moto explicada em desenhos, do zero, no seu celular: óleo, relação, freio, embreagem, carburador, elétrica e motor.</p>
    <p class="anchor">De <s>R$ 67</s> por <b>R$ 9,90</b></p>
    <a class="btn buy pulse" href="#oferta">Quero cuidar da minha moto</a>
@@ -114,15 +125,6 @@ footer{padding:30px 0 100px;color:var(--mu);font-size:13px;text-align:center;bor
     <li><span>🧾</span>20 fichas de defeito</li>
     <li><span>🎁</span>3 bônus + certificado</li>
    </ul>
-  </div>
-  <div class="mock" aria-hidden="true">
-   <div class="book">
-    <small>GUIA ILUSTRADO</small>
-    <div><b>Mecânica da Moto Popular</b><span class="sub">do zero ao conserto em casa</span></div>
-    <svg viewBox="0 0 200 120" width="100%"><g fill="none" stroke="#2a1104" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="88" r="24"/><circle cx="162" cy="88" r="24"/><path d="M40 88 L70 58 H112"/><path d="M162 88 L140 48 L128 30 H146"/></g><g fill="#2a1104"><path d="M76 40 Q96 26 120 34 L126 48 H80 Z"/><rect x="82" y="58" width="36" height="28" rx="5"/><path d="M58 40 H86 V48 H54 Z"/></g><g fill="#fff" opacity=".9"><circle cx="40" cy="88" r="6"/><circle cx="162" cy="88" r="6"/></g></svg>
-    <span class="sub">CG · Titan · Fan · Biz · Pop · Factor</span>
-   </div>
-   <div class="phone"><div class="scr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div>
  </div>
 </section>
