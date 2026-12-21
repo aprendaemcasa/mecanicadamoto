@@ -193,6 +193,15 @@
     }
     @media(min-width:641px) and (max-width:900px){.lesson-grid{gap:11px}.lesson-card{padding:9px}.lesson-title{font-size:11px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    .reference-library{margin:34px 0 42px}
+    .reference-group{margin:0 0 28px}
+    .reference-group h3{font:800 16px Manrope,sans-serif;margin:0 0 13px}
+    .reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .reference-card{min-width:0;background:linear-gradient(155deg,#121f31,#0e1724);border:1px solid var(--line);border-radius:15px;padding:10px}
+    .reference-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#1b2a40}
+    .reference-card h4{font:700 12px/1.45 "DM Sans",Arial,sans-serif;margin:10px 2px 2px}
+    @media(max-width:900px){.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.reference-grid{grid-template-columns:1fr;gap:11px}}
     .dl-soon{display:grid;place-items:center;font-size:54px;background:linear-gradient(160deg,#1b2a40,#101a29);border:1px dashed var(--line);border-radius:12px;width:148px;height:210px;max-width:100%}
     .is-soon{opacity:.6;cursor:default;pointer-events:none}
     .thumb-soon{position:absolute;top:30px;left:10px;right:10px;background:rgba(8,14,24,.86);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#ffd0a8;text-align:center}
@@ -287,6 +296,12 @@
       </div>
       <div id="course"></div>
       <div class="empty-state" id="empty-state">Nenhuma aula encontrada. Tente outro termo ou filtro.</div>
+    </section>
+    <section class="reference-library" id="aulas-complementares">
+      <div class="catalog-head">
+        <div><div class="section-label">AULAS COMPLEMENTARES</div><h2>Motor, câmbio e elétrica</h2><p>Capas e nomes das aulas para consulta.</p></div>
+      </div>
+      <div id="reference-groups"></div>
     </section>
     <section class="cert" id="certificado" aria-label="Certificado">
       <div>
@@ -780,8 +795,76 @@
     certModal.addEventListener("click", event => { if (event.target === certModal) closeCertModal(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && certModal.classList.contains("open")) closeCertModal(); });
 
+
+    // Aulas complementares: exibir somente nome e capa, sem controles ou links.
+    const referenceLessons = [
+      { group: "Montagem e retífica de motores", items: [
+        ["Montagem do motor Titan 150","w_FnSQJu9sE"],
+        ["Retífica do motor Titan 125 1999","TDGw5lpbtvU"],
+        ["Montagem do motor YBR Factor","RYdtJEPXlIo"],
+        ["Montagem do motor Titan 125 2000","gc_HwovvyFU"],
+        ["Montagem do motor Twister","3GQZaTdpYYQ"],
+        ["Montagem do motor Suzuki Yes 125","tZh3M1LKaxI"],
+        ["Montagem do motor Biz 125","WIL4w0A9hUU"],
+        ["Montagem do motor Crypton 105","zXwJ1NjuT7Y"],
+        ["Montagem do motor NX4 Falcon","nH1yucNoBYU"],
+        ["Montagem do motor Pop 100","yXHFHpv_Vk0"],
+        ["Montagem do motor CBX 200 Strada","vLxx1MBU7vM"],
+        ["Parte de cima do motor da Fazer","KL2wKy_BQok"],
+        ["Motor Fan 125","aPv0rJ-GiuM"],
+        ["Motor Pop 100 — outra parte 1","I0s-wxURNjk"],
+        ["Motor Pop 100 — outra parte 2","k8QAb-xRd_s"],
+        ["Montagem do motor CB 300 2009","IfIx140ozqk"],
+        ["Parte de cima do motor da Shadow 600","55FJh6dz5oM"],
+        ["Reforma e montagem do motor XL 250 R","OV_7KNVHB34"],
+        ["Motor Pop 100 — outra parte 3","W6W1tIe9On0"]
+      ]},
+      { group: "Câmbio e partes do motor", items: [
+        ["Montagem do câmbio da CG 125","-uFBP2A5Kl0"],
+        ["Conserto do câmbio da Titan 150","qBIQR8_y6y0"],
+        ["Descompressor da NX4 Falcon","05DCB0xnmts"],
+        ["Reparo do cabeçote da XRE 300","OHgOGmqPoao"]
+      ]},
+      { group: "Elétrica", items: [
+        ["Como medir fuga de corrente","Q_tpi3OAONQ"],
+        ["Elétrica da Titan 150 KS — parte 1","2755so-PYig"],
+        ["Elétrica da Titan 150 KS — parte 2","kPRz3c_PHUU"],
+        ["Retificador da Pop 100 com defeito","vm2jsqjRoOc"],
+        ["Bomba de combustível da XRE 300","3H-BzhG6NI0"],
+        ["Elétrica básica de moto","Scvjmb47R9g"],
+        ["Troca das escovas do motor de partida","f1k6Bt"]
+      ]}
+    ];
+    function renderReferenceLessons() {
+      const root = document.getElementById("reference-groups");
+      if (!root) return;
+      referenceLessons.forEach(group => {
+        const section = document.createElement("section");
+        section.className = "reference-group";
+        const heading = document.createElement("h3");
+        heading.textContent = group.group;
+        const grid = document.createElement("div");
+        grid.className = "reference-grid";
+        group.items.forEach(([title, videoId]) => {
+          const card = document.createElement("article");
+          card.className = "reference-card";
+          const cover = document.createElement("img");
+          cover.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+          cover.alt = "Capa: " + title;
+          cover.loading = "lazy";
+          const name = document.createElement("h4");
+          name.textContent = title;
+          card.append(cover, name);
+          grid.appendChild(card);
+        });
+        section.append(heading, grid);
+        root.appendChild(section);
+      });
+    }
+
     updateProgress();
     renderCatalog();
+    renderReferenceLessons();
   </script>
 </body>
 </html>
