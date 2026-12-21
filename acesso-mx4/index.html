@@ -104,6 +104,14 @@
     .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
     .thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
     .thumb.playing .thumb-img{display:none}
+
+    .lesson-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+    .lesson-video-item{min-width:0}
+    .lesson-video-label{font-size:11px;font-weight:800;color:#dce6f2;margin:7px 2px 0}
+    .lesson-video-item .open-video{margin:5px 2px 0}
+    .lesson-video-item .thumb{aspect-ratio:16/9}
+    .lesson-video-item .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+    @media(max-width:640px){.lesson-video-grid{grid-template-columns:1fr}}
     .lesson-actions{display:flex;align-items:center;gap:7px;margin-top:10px}
     .watch-btn,.mark-btn{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:10px;font-weight:800;transition:background .18s}
     .watch-btn{background:#ff7a1a;color:#191407;border-color:#ff7a1a;flex:1}
@@ -219,7 +227,7 @@
           <h1>Seu acesso está liberado. <span>Bons estudos!</span></h1>
           <p class="hero-copy">Comece pelo guia ilustrado e siga os 8 módulos: da troca de óleo ao motor por dentro. Assista às videoaulas no seu ritmo, com a moto do lado. Salve esta página nos favoritos para voltar quando quiser.</p>
         </div>
-        <div class="hero-chip">🏍️ <span>Guia ilustrado + <b>30 videoaulas</b> + 3 bônus</span></div>
+        <div class="hero-chip">🏍️ <span>Guia ilustrado + <b>30 aulas com vídeos</b> + 3 bônus</span></div>
       </div>
     </section>
 
@@ -279,7 +287,7 @@
     </section>
     <section id="catalog">
       <div class="catalog-head">
-        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>30 aulas divididas em 3 módulos, focadas em CG, Titan, Fan, Biz, Pop e Factor.</p></div>
+        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>30 aulas divididas em 8 módulos, focadas em CG, Titan, Fan, Biz, Pop e Factor.</p></div>
         <div class="catalog-tools">
           <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar uma aula..." aria-label="Buscar uma aula"></label>
           <select class="filter-select" id="filter" aria-label="Filtrar aulas"><option value="all">Todas as aulas</option><option value="pending">Não concluídas</option><option value="done">Concluídas</option></select>
@@ -327,11 +335,11 @@
 
   <script>
     // Para publicar uma aula: coloque o ID do YouTube (vídeo não listado) em "yt" ou o link .mp4 em "mp4".
-    const lessons = [{"title":"Montagem do motor Titan 150","yt":"w_FnSQJu9sE","mp4":""},{"title":"Retífica do motor Titan 125 1999","yt":"TDGw5lpbtvU","mp4":""},{"title":"Montagem do motor YBR Factor","yt":"RYdtJEPXlIo","mp4":""},{"title":"Montagem do motor Titan 125 2000","yt":"gc_HwovvyFU","mp4":""},{"title":"Montagem do motor Twister","yt":"3GQZaTdpYYQ","mp4":""},{"title":"Montagem do motor Suzuki Yes 125","yt":"tZh3M1LKaxI","mp4":""},{"title":"Montagem do motor Biz 125","yt":"WIL4w0A9hUU","mp4":""},{"title":"Montagem do motor Crypton 105","yt":"zXwJ1NjuT7Y","mp4":""},{"title":"Montagem do motor NX4 Falcon","yt":"nH1yucNoBYU","mp4":""},{"title":"Montagem do motor Pop 100","yt":"yXHFHpv_Vk0","mp4":""},{"title":"Montagem do motor CBX 200 Strada","yt":"vLxx1MBU7vM","mp4":""},{"title":"Parte de cima do motor da Fazer","yt":"KL2wKy_BQok","mp4":""},{"title":"Motor Fan 125","yt":"aPv0rJ-GiuM","mp4":""},{"title":"Motor Pop 100 — outra parte 1","yt":"I0s-wxURNjk","mp4":""},{"title":"Motor Pop 100 — outra parte 2","yt":"k8QAb-xRd_s","mp4":""},{"title":"Montagem do motor CB 300 2009","yt":"IfIx140ozqk","mp4":""},{"title":"Parte de cima do motor da Shadow 600","yt":"55FJh6dz5oM","mp4":""},{"title":"Reforma e montagem do motor XL 250 R","yt":"OV_7KNVHB34","mp4":""},{"title":"Motor Pop 100 — outra parte 3","yt":"W6W1tIe9On0","mp4":""},{"title":"Montagem do câmbio da CG 125","yt":"-uFBP2A5Kl0","mp4":""},{"title":"Conserto do câmbio da Titan 150","yt":"qBIQR8_y6y0","mp4":""},{"title":"Descompressor da NX4 Falcon","yt":"05DCB0xnmts","mp4":""},{"title":"Reparo do cabeçote da XRE 300","yt":"OHgOGmqPoao","mp4":""},{"title":"Como medir fuga de corrente","yt":"Q_tpi3OAONQ","mp4":""},{"title":"Elétrica da Titan 150 KS — parte 1","yt":"2755so-PYig","mp4":""},{"title":"Elétrica da Titan 150 KS — parte 2","yt":"kPRz3c_PHUU","mp4":""},{"title":"Retificador da Pop 100 com defeito","yt":"vm2jsqjRoOc","mp4":""},{"title":"Bomba de combustível da XRE 300","yt":"3H-BzhG6NI0","mp4":""},{"title":"Elétrica básica de moto","yt":"Scvjmb47R9g","mp4":""},{"title":"Troca das escovas do motor de partida","yt":"f1k6Bt","mp4":""}];
-    const modules = [["01", "Montagem e retífica de motores", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]], ["02", "Câmbio e partes do motor", [19, 20, 21, 22]], ["03", "Elétrica", [23, 24, 25, 26, 27, 28, 29]]];
+    const lessons = [{"title":"Partes da moto","videos":[{"id":"Ose64jYHpsU","label":"Assistir aula"}]},{"title":"Ferramentas básicas","videos":[{"id":"i0CvTURkmWc","label":"Assistir aula"}]},{"title":"Painel e luzes de alerta","videos":[{"id":"_Shb5i0YZLI","label":"Assistir aula"}]},{"title":"Troca de óleo e filtro","videos":[{"id":"RytrVwSDPDU","label":"Assistir aula"}]},{"title":"Filtro de ar","videos":[{"id":"RfJebb8gPXE","label":"Assistir aula"}]},{"title":"Vela","videos":[{"id":"HHtLKvnjfS8","label":"Vídeo 1"},{"id":"5ArDzHY4l1M","label":"Vídeo 2"}]},{"title":"Calibragem e pneu","videos":[{"id":"AfenogJZbFM","label":"Assistir aula"}]},{"title":"Folga e lubrificação da corrente","videos":[{"id":"yqNKLMBAFSw","label":"Assistir aula"}]},{"title":"Troca do kit relação","videos":[{"id":"6xPeI-REze4","label":"Assistir aula"}]},{"title":"Câmbio da CG 125","videos":[{"id":"-uFBP2A5Kl0","label":"Assistir aula"}]},{"title":"Câmbio da Titan 150","videos":[{"id":"qBIQR8_y6y0","label":"Assistir aula"}]},{"title":"Troca de pastilha","videos":[{"id":"mnSNwooQc9g","label":"Assistir aula"}]},{"title":"Freio a tambor","videos":[{"id":"TBy8EAG2U_Y","label":"Vídeo 1"},{"id":"NGFCQi3Q4ms","label":"Vídeo 2"}]},{"title":"Regulagem da embreagem","videos":[{"id":"6JipDVA6yZ4","label":"Assistir aula"}]},{"title":"Troca de cabos","videos":[{"id":"Rpgs9op_Yu4","label":"Vídeo 1"},{"id":"HELvtJ0fRT0","label":"Vídeo 2"}]},{"title":"Limpeza do carburador","videos":[{"id":"otuUJH0ReoU","label":"Assistir aula"}]},{"title":"Regulagem do carburador e da marcha lenta","videos":[{"id":"TnB7-djo-fo","label":"Assistir aula"}]},{"title":"Luz da injeção acesa","videos":[{"id":"cFjwkUP-GjI","label":"Assistir aula"}]},{"title":"Elétrica básica","videos":[{"id":"Scvjmb47R9g","label":"Assistir aula"}]},{"title":"Bateria","videos":[{"id":"akZF3X_XZm4","label":"Assistir aula"}]},{"title":"Fuga de corrente","videos":[{"id":"Q_tpi3OAONQ","label":"Assistir aula"}]},{"title":"Retificador","videos":[{"id":"vm2jsqjRoOc","label":"Assistir aula"}]},{"title":"Motor de partida","videos":[{"id":"f1k6BtULgsE","label":"Assistir aula"}]},{"title":"Elétrica da Titan 150 KS","videos":[{"id":"2755so-PYig","label":"Vídeo 1"},{"id":"kPRz3c_PHUU","label":"Vídeo 2"}]},{"title":"Motor Titan 150","videos":[{"id":"w_FnSQJu9sE","label":"Assistir aula"}]},{"title":"Motor CG/Titan 125","videos":[{"id":"TDGw5lpbtvU","label":"Vídeo 1"},{"id":"gc_HwovvyFU","label":"Vídeo 2"}]},{"title":"Motor Biz 125","videos":[{"id":"WIL4w0A9hUU","label":"Assistir aula"}]},{"title":"Motor Pop 100","videos":[{"id":"yXHFHpv_Vk0","label":"Assistir aula"}]},{"title":"Motor Factor","videos":[{"id":"RYdtJEPXlIo","label":"Assistir aula"}]},{"title":"Moto não pega","videos":[{"id":"16z_Jm78v3Y","label":"Vídeo 1"},{"id":"-5ItESh1HGg","label":"Vídeo 2"}]}];
+    const modules = [["01","Primeiros passos",[0,1,2]],["02","Manutenção preventiva",[3,4,5,6]],["03","Relação e câmbio",[7,8,9,10]],["04","Freios e embreagem",[11,12,13,14]],["05","Carburador e injeção",[15,16,17]],["06","Elétrica",[18,19,20,21,22,23]],["07","Motor por dentro",[24,25,26,27,28]],["08","Diagnóstico",[29]]];
 
     // Lista nova de aulas (YouTube): chave de progresso nova.
-    const STORE = "mmp_progress_v1";
+    const STORE = "mmp_progress_v2";
     const total = lessons.length;
     let completed = new Set();
     try {
@@ -380,81 +388,66 @@
       titleText.textContent = lesson.title;
       title.append(number, titleText);
 
-      const thumb = document.createElement("div");
-      thumb.className = "thumb";
-      thumb.setAttribute("role", "button");
-      thumb.setAttribute("tabindex", "0");
-      thumb.setAttribute("aria-label", "Assistir aula " + (index + 1) + ": " + lesson.title);
+      const videoGrid = document.createElement("div");
+      videoGrid.className = "lesson-video-grid";
+      lesson.videos.forEach((video, videoIndex) => {
+        const videoItem = document.createElement("div");
+        videoItem.className = "lesson-video-item";
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+        thumb.setAttribute("role", "button");
+        thumb.setAttribute("tabindex", "0");
+        thumb.setAttribute("aria-label", "Assistir " + video.label + " da aula " + lesson.title);
+        const poster = document.createElement("img");
+        poster.className = "thumb-img";
+        poster.src = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
+        poster.alt = "Capa do vídeo: " + lesson.title;
+        poster.loading = "lazy";
+        poster.onerror = () => { poster.onerror = null; poster.src = "https://img.youtube.com/vi/" + video.id + "/mqdefault.jpg"; };
+        const play = document.createElement("span");
+        play.className = "play-icon";
+        play.textContent = "▶";
+        thumb.append(poster, play);
 
-      const brand = document.createElement("span");
-      brand.className = "thumb-brand";
-      brand.textContent = "MOTO POPULAR";
-      const copy = document.createElement("span");
-      copy.className = "thumb-copy";
-      copy.append("AULAS DE");
-      const copyAccent = document.createElement("em");
-      copyAccent.textContent = "MOTO";
-      copy.appendChild(copyAccent);
-      const play = document.createElement("span");
-      play.className = "play-icon";
-      play.textContent = "▶";
-      const tag = document.createElement("span");
-      tag.className = "thumb-tag";
-      tag.textContent = "VIDEOAULA";
-      const poster = document.createElement("img");
-      poster.className = "thumb-img";
-      const ready = Boolean(lesson.yt || lesson.mp4);
-      if (lesson.yt) poster.src = "https://i.ytimg.com/vi/" + lesson.yt + "/hqdefault.jpg";
-      poster.alt = "";
-      poster.loading = "lazy";
-      poster.onerror = () => poster.remove();
-      if (ready) thumb.append(poster, play);
-      else { const soon = document.createElement("span"); soon.className = "thumb-soon"; soon.textContent = "⏳ Aula em gravação · chega em breve"; thumb.append(brand, copy, soon); }
+        const videoLabel = document.createElement("div");
+        videoLabel.className = "lesson-video-label";
+        videoLabel.textContent = lesson.videos.length > 1 ? video.label : "▶ Assistir vídeo";
+        const open = document.createElement("a");
+        open.className = "open-video";
+        open.href = "https://www.youtube.com/watch?v=" + video.id;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        open.textContent = "Abrir no YouTube ↗";
+
+        function playVideo() {
+          if (thumb.classList.contains("playing")) return;
+          thumb.classList.add("playing");
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + video.id + "?autoplay=1&rel=0";
+          iframe.title = lesson.title + " — " + video.label;
+          iframe.loading = "lazy";
+          iframe.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          thumb.appendChild(iframe);
+        }
+        thumb.addEventListener("click", playVideo);
+        thumb.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            playVideo();
+          }
+        });
+        videoItem.append(thumb, videoLabel, open);
+        videoGrid.appendChild(videoItem);
+      });
 
       const actions = document.createElement("div");
       actions.className = "lesson-actions";
-      const watch = document.createElement("button");
-      watch.className = "watch-btn";
-      watch.type = "button";
-      watch.textContent = ready ? "▶ Assistir aula" : "Em breve";
-      if (!ready) watch.disabled = true;
       const mark = document.createElement("button");
       mark.className = "mark-btn" + (isDone ? " done" : "");
       mark.type = "button";
       mark.textContent = isDone ? "✓ Concluída" : "Marcar concluída";
-      actions.append(watch, mark);
-
-      const open = document.createElement("a");
-      open.className = "open-video";
-      open.href = lesson.yt ? "https://www.youtube.com/watch?v=" + lesson.yt : (lesson.mp4 || "#");
-      if (!ready) open.hidden = true;
-      open.target = "_blank";
-      open.rel = "noopener noreferrer";
-      open.textContent = "Abrir vídeo em outra aba ↗";
-
-      function playVideo() {
-        if (!ready || thumb.classList.contains("playing")) return;
-        thumb.classList.add("playing");
-        if (lesson.mp4) { const v = document.createElement("video"); v.src = lesson.mp4; v.controls = true; v.autoplay = true; v.playsInline = true; v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;background:#000"; thumb.appendChild(v); watch.textContent = "Vídeo aberto"; return; }
-        const iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + lesson.yt + "?autoplay=1&rel=0";
-        iframe.title = lesson.title;
-        iframe.loading = "lazy";
-        iframe.allow = "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        thumb.appendChild(iframe);
-        watch.textContent = "Vídeo aberto";
-      }
-
-      thumb.addEventListener("click", playVideo);
-      thumb.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          playVideo();
-        }
-      });
-      watch.addEventListener("click", playVideo);
       mark.addEventListener("click", () => {
         if (completed.has(index)) completed.delete(index);
         else completed.add(index);
@@ -465,8 +458,8 @@
         saveProgress();
         renderCatalog();
       });
-
-      article.append(title, thumb, actions, open);
+      actions.append(mark);
+      article.append(title, videoGrid, actions);
       return article;
     }
 
@@ -694,7 +687,7 @@
       ctx.fillStyle = lg; ctx.fillRect(cx - lineW / 2, 738, lineW, 4);
 
       ctx.fillStyle = INK; ctx.font = '500 34px "DM Sans", Arial, sans-serif';
-      wrapCentered(ctx, "concluiu o curso livre Mecânica da Moto Popular, com o guia ilustrado de manutenção, elétrica, motor e diagnóstico e 30 videoaulas em 8 módulos.", cx, 830, 1360, 52);
+      wrapCentered(ctx, "concluiu o curso livre Mecânica da Moto Popular, com o guia ilustrado de manutenção, elétrica, motor e diagnóstico e 30 aulas com vídeos em 8 módulos.", cx, 830, 1360, 52);
 
       // rodapé: data | selo | curso
       const baseY = 1170;
