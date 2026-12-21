@@ -193,15 +193,6 @@
     }
     @media(min-width:641px) and (max-width:900px){.lesson-grid{gap:11px}.lesson-card{padding:9px}.lesson-title{font-size:11px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-    .reference-library{margin:34px 0 42px}
-    .reference-group{margin:0 0 28px}
-    .reference-group h3{font:800 16px Manrope,sans-serif;margin:0 0 13px}
-    .reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .reference-card{min-width:0;background:linear-gradient(155deg,#121f31,#0e1724);border:1px solid var(--line);border-radius:15px;padding:10px}
-    .reference-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#1b2a40}
-    .reference-card h4{font:700 12px/1.45 "DM Sans",Arial,sans-serif;margin:10px 2px 2px}
-    @media(max-width:900px){.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:640px){.reference-grid{grid-template-columns:1fr;gap:11px}}
     .dl-soon{display:grid;place-items:center;font-size:54px;background:linear-gradient(160deg,#1b2a40,#101a29);border:1px dashed var(--line);border-radius:12px;width:148px;height:210px;max-width:100%}
     .is-soon{opacity:.6;cursor:default;pointer-events:none}
     .thumb-soon{position:absolute;top:30px;left:10px;right:10px;background:rgba(8,14,24,.86);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#ffd0a8;text-align:center}
@@ -228,7 +219,7 @@
           <h1>Seu acesso está liberado. <span>Bons estudos!</span></h1>
           <p class="hero-copy">Comece pelo guia ilustrado e siga os 8 módulos: da troca de óleo ao motor por dentro. Assista às videoaulas no seu ritmo, com a moto do lado. Salve esta página nos favoritos para voltar quando quiser.</p>
         </div>
-        <div class="hero-chip">🏍️ <span>Guia ilustrado + <b>28 videoaulas</b> + 3 bônus</span></div>
+        <div class="hero-chip">🏍️ <span>Guia ilustrado + <b>30 videoaulas</b> + 3 bônus</span></div>
       </div>
     </section>
 
@@ -239,7 +230,7 @@
           <div class="progress-ring" id="progress-ring"><strong id="pct">0%</strong></div>
           <div class="progress-details">
             <strong id="progress-title">Vamos começar?</strong>
-            <span id="progress-label">0 de 28 aulas concluídas</span>
+            <span id="progress-label">0 de 30 aulas concluídas</span>
             <div class="progress-track"><span id="barfill"></span></div>
           </div>
         </div>
@@ -288,7 +279,7 @@
     </section>
     <section id="catalog">
       <div class="catalog-head">
-        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>28 aulas divididas em 8 módulos, focadas em CG, Titan, Fan, Biz, Pop e Factor.</p></div>
+        <div><div class="section-label">CONTEÚDO DO TREINAMENTO</div><h2>Biblioteca de videoaulas</h2><p>30 aulas divididas em 3 módulos, focadas em CG, Titan, Fan, Biz, Pop e Factor.</p></div>
         <div class="catalog-tools">
           <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar uma aula..." aria-label="Buscar uma aula"></label>
           <select class="filter-select" id="filter" aria-label="Filtrar aulas"><option value="all">Todas as aulas</option><option value="pending">Não concluídas</option><option value="done">Concluídas</option></select>
@@ -296,12 +287,6 @@
       </div>
       <div id="course"></div>
       <div class="empty-state" id="empty-state">Nenhuma aula encontrada. Tente outro termo ou filtro.</div>
-    </section>
-    <section class="reference-library" id="aulas-complementares">
-      <div class="catalog-head">
-        <div><div class="section-label">AULAS COMPLEMENTARES</div><h2>Motor, câmbio e elétrica</h2><p>Capas e nomes das aulas para consulta.</p></div>
-      </div>
-      <div id="reference-groups"></div>
     </section>
     <section class="cert" id="certificado" aria-label="Certificado">
       <div>
@@ -342,8 +327,8 @@
 
   <script>
     // Para publicar uma aula: coloque o ID do YouTube (vídeo não listado) em "yt" ou o link .mp4 em "mp4".
-    const lessons = [ { "title": "Ferramentas básicas que todo dono de moto precisa", "yt": "", "mp4": "" }, { "title": "Painel e luzes de alerta: o que cada uma quer dizer", "yt": "", "mp4": "" }, { "title": "Troca de óleo e filtro passo a passo", "yt": "", "mp4": "" }, { "title": "Limpeza e troca do filtro de ar", "yt": "", "mp4": "" }, { "title": "Vela: como tirar, avaliar e trocar", "yt": "", "mp4": "" }, { "title": "Calibragem e a hora de trocar o pneu", "yt": "", "mp4": "" }, { "title": "Folga e lubrificação da corrente", "yt": "", "mp4": "" }, { "title": "Quando trocar coroa, pinhão e corrente", "yt": "", "mp4": "" }, { "title": "Como funciona o câmbio da CG e da Titan", "yt": "", "mp4": "" }, { "title": "Troca de pastilha de freio", "yt": "", "mp4": "" }, { "title": "Regulagem do freio traseiro a tambor", "yt": "", "mp4": "" }, { "title": "Regulagem da embreagem", "yt": "", "mp4": "" }, { "title": "Troca do cabo do acelerador", "yt": "", "mp4": "" }, { "title": "Limpeza e regulagem do carburador", "yt": "", "mp4": "" }, { "title": "Luz da injeção acesa: o que fazer", "yt": "", "mp4": "" }, { "title": "Bateria: como testar e trocar", "yt": "", "mp4": "" }, { "title": "Fusível e lâmpada queimados", "yt": "", "mp4": "" }, { "title": "Como medir fuga de corrente", "yt": "", "mp4": "" }, { "title": "Retificador com defeito: como identificar", "yt": "", "mp4": "" }, { "title": "Motor de partida: troca das escovas", "yt": "", "mp4": "" }, { "title": "Desmontagem do motor CG e Titan 150", "yt": "", "mp4": "" }, { "title": "Montagem da parte de baixo do motor CG e Titan", "yt": "", "mp4": "" }, { "title": "Montagem da parte de cima do motor CG e Titan", "yt": "", "mp4": "" }, { "title": "Motor da Biz e da Pop: o que muda", "yt": "", "mp4": "" }, { "title": "Moto que não pega de manhã", "yt": "", "mp4": "" }, { "title": "Moto falhando em baixa rotação", "yt": "", "mp4": "" }, { "title": "Barulhos da moto e o que cada um indica", "yt": "", "mp4": "" }, { "title": "Calendário de manutenção por quilometragem", "yt": "", "mp4": "" } ];
-    const modules = [["01", "Primeiros passos", [0, 1]], ["02", "Manutenção preventiva", [2, 3, 4, 5]], ["03", "Relação e câmbio", [6, 7, 8]], ["04", "Freios, embreagem e cabos", [9, 10, 11, 12]], ["05", "Alimentação: carburador e injeção", [13, 14]], ["06", "Elétrica da moto", [15, 16, 17, 18, 19]], ["07", "Motor por dentro", [20, 21, 22, 23]], ["08", "Defeitos e diagnóstico", [24, 25, 26, 27]]];
+    const lessons = [{"title":"Montagem do motor Titan 150","yt":"w_FnSQJu9sE","mp4":""},{"title":"Retífica do motor Titan 125 1999","yt":"TDGw5lpbtvU","mp4":""},{"title":"Montagem do motor YBR Factor","yt":"RYdtJEPXlIo","mp4":""},{"title":"Montagem do motor Titan 125 2000","yt":"gc_HwovvyFU","mp4":""},{"title":"Montagem do motor Twister","yt":"3GQZaTdpYYQ","mp4":""},{"title":"Montagem do motor Suzuki Yes 125","yt":"tZh3M1LKaxI","mp4":""},{"title":"Montagem do motor Biz 125","yt":"WIL4w0A9hUU","mp4":""},{"title":"Montagem do motor Crypton 105","yt":"zXwJ1NjuT7Y","mp4":""},{"title":"Montagem do motor NX4 Falcon","yt":"nH1yucNoBYU","mp4":""},{"title":"Montagem do motor Pop 100","yt":"yXHFHpv_Vk0","mp4":""},{"title":"Montagem do motor CBX 200 Strada","yt":"vLxx1MBU7vM","mp4":""},{"title":"Parte de cima do motor da Fazer","yt":"KL2wKy_BQok","mp4":""},{"title":"Motor Fan 125","yt":"aPv0rJ-GiuM","mp4":""},{"title":"Motor Pop 100 — outra parte 1","yt":"I0s-wxURNjk","mp4":""},{"title":"Motor Pop 100 — outra parte 2","yt":"k8QAb-xRd_s","mp4":""},{"title":"Montagem do motor CB 300 2009","yt":"IfIx140ozqk","mp4":""},{"title":"Parte de cima do motor da Shadow 600","yt":"55FJh6dz5oM","mp4":""},{"title":"Reforma e montagem do motor XL 250 R","yt":"OV_7KNVHB34","mp4":""},{"title":"Motor Pop 100 — outra parte 3","yt":"W6W1tIe9On0","mp4":""},{"title":"Montagem do câmbio da CG 125","yt":"-uFBP2A5Kl0","mp4":""},{"title":"Conserto do câmbio da Titan 150","yt":"qBIQR8_y6y0","mp4":""},{"title":"Descompressor da NX4 Falcon","yt":"05DCB0xnmts","mp4":""},{"title":"Reparo do cabeçote da XRE 300","yt":"OHgOGmqPoao","mp4":""},{"title":"Como medir fuga de corrente","yt":"Q_tpi3OAONQ","mp4":""},{"title":"Elétrica da Titan 150 KS — parte 1","yt":"2755so-PYig","mp4":""},{"title":"Elétrica da Titan 150 KS — parte 2","yt":"kPRz3c_PHUU","mp4":""},{"title":"Retificador da Pop 100 com defeito","yt":"vm2jsqjRoOc","mp4":""},{"title":"Bomba de combustível da XRE 300","yt":"3H-BzhG6NI0","mp4":""},{"title":"Elétrica básica de moto","yt":"Scvjmb47R9g","mp4":""},{"title":"Troca das escovas do motor de partida","yt":"f1k6Bt","mp4":""}];
+    const modules = [["01", "Montagem e retífica de motores", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]], ["02", "Câmbio e partes do motor", [19, 20, 21, 22]], ["03", "Elétrica", [23, 24, 25, 26, 27, 28, 29]]];
 
     // Lista nova de aulas (YouTube): chave de progresso nova.
     const STORE = "mmp_progress_v1";
@@ -709,7 +694,7 @@
       ctx.fillStyle = lg; ctx.fillRect(cx - lineW / 2, 738, lineW, 4);
 
       ctx.fillStyle = INK; ctx.font = '500 34px "DM Sans", Arial, sans-serif';
-      wrapCentered(ctx, "concluiu o curso livre Mecânica da Moto Popular, com o guia ilustrado de manutenção, elétrica, motor e diagnóstico e 28 videoaulas em 8 módulos.", cx, 830, 1360, 52);
+      wrapCentered(ctx, "concluiu o curso livre Mecânica da Moto Popular, com o guia ilustrado de manutenção, elétrica, motor e diagnóstico e 30 videoaulas em 8 módulos.", cx, 830, 1360, 52);
 
       // rodapé: data | selo | curso
       const baseY = 1170;
@@ -796,75 +781,6 @@
     document.addEventListener("keydown", event => { if (event.key === "Escape" && certModal.classList.contains("open")) closeCertModal(); });
 
 
-    // Aulas complementares: exibir somente nome e capa, sem controles ou links.
-    const referenceLessons = [
-      { group: "Montagem e retífica de motores", items: [
-        ["Montagem do motor Titan 150","w_FnSQJu9sE"],
-        ["Retífica do motor Titan 125 1999","TDGw5lpbtvU"],
-        ["Montagem do motor YBR Factor","RYdtJEPXlIo"],
-        ["Montagem do motor Titan 125 2000","gc_HwovvyFU"],
-        ["Montagem do motor Twister","3GQZaTdpYYQ"],
-        ["Montagem do motor Suzuki Yes 125","tZh3M1LKaxI"],
-        ["Montagem do motor Biz 125","WIL4w0A9hUU"],
-        ["Montagem do motor Crypton 105","zXwJ1NjuT7Y"],
-        ["Montagem do motor NX4 Falcon","nH1yucNoBYU"],
-        ["Montagem do motor Pop 100","yXHFHpv_Vk0"],
-        ["Montagem do motor CBX 200 Strada","vLxx1MBU7vM"],
-        ["Parte de cima do motor da Fazer","KL2wKy_BQok"],
-        ["Motor Fan 125","aPv0rJ-GiuM"],
-        ["Motor Pop 100 — outra parte 1","I0s-wxURNjk"],
-        ["Motor Pop 100 — outra parte 2","k8QAb-xRd_s"],
-        ["Montagem do motor CB 300 2009","IfIx140ozqk"],
-        ["Parte de cima do motor da Shadow 600","55FJh6dz5oM"],
-        ["Reforma e montagem do motor XL 250 R","OV_7KNVHB34"],
-        ["Motor Pop 100 — outra parte 3","W6W1tIe9On0"]
-      ]},
-      { group: "Câmbio e partes do motor", items: [
-        ["Montagem do câmbio da CG 125","-uFBP2A5Kl0"],
-        ["Conserto do câmbio da Titan 150","qBIQR8_y6y0"],
-        ["Descompressor da NX4 Falcon","05DCB0xnmts"],
-        ["Reparo do cabeçote da XRE 300","OHgOGmqPoao"]
-      ]},
-      { group: "Elétrica", items: [
-        ["Como medir fuga de corrente","Q_tpi3OAONQ"],
-        ["Elétrica da Titan 150 KS — parte 1","2755so-PYig"],
-        ["Elétrica da Titan 150 KS — parte 2","kPRz3c_PHUU"],
-        ["Retificador da Pop 100 com defeito","vm2jsqjRoOc"],
-        ["Bomba de combustível da XRE 300","3H-BzhG6NI0"],
-        ["Elétrica básica de moto","Scvjmb47R9g"],
-        ["Troca das escovas do motor de partida","f1k6Bt"]
-      ]}
-    ];
-    function renderReferenceLessons() {
-      const root = document.getElementById("reference-groups");
-      if (!root) return;
-      referenceLessons.forEach(group => {
-        const section = document.createElement("section");
-        section.className = "reference-group";
-        const heading = document.createElement("h3");
-        heading.textContent = group.group;
-        const grid = document.createElement("div");
-        grid.className = "reference-grid";
-        group.items.forEach(([title, videoId]) => {
-          const card = document.createElement("article");
-          card.className = "reference-card";
-          const cover = document.createElement("img");
-          cover.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
-          cover.alt = "Capa: " + title;
-          cover.loading = "lazy";
-          const name = document.createElement("h4");
-          name.textContent = title;
-          card.append(cover, name);
-          grid.appendChild(card);
-        });
-        section.append(heading, grid);
-        root.appendChild(section);
-      });
-    }
-
-    updateProgress();
-    renderCatalog();
-    renderReferenceLessons();
   </script>
 </body>
 </html>
