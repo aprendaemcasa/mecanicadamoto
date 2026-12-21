@@ -108,7 +108,6 @@
     .lesson-description{font-size:11px;line-height:1.55;color:var(--muted);margin:0 2px 10px}\n    .lesson-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
     .lesson-video-item{min-width:0}
     .lesson-video-label{font-size:11px;font-weight:800;color:#dce6f2;margin:7px 2px 0}
-    .lesson-video-item .open-video{margin:5px 2px 0}
     .lesson-video-item .thumb{aspect-ratio:16/9}
     .lesson-video-item .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
     @media(max-width:640px){.lesson-video-grid{grid-template-columns:1fr}}
@@ -117,8 +116,6 @@
     .watch-btn{background:#ff7a1a;color:#191407;border-color:#ff7a1a;flex:1}
     .mark-btn{background:#ffffff08;color:#bdc9d8;white-space:nowrap}
     .mark-btn.done{background:#42c99516;border-color:#42c99566;color:#75e0b6}
-    .open-video{display:inline-block;color:#9cbcf0;font-size:10px;text-decoration:none;margin:9px 2px 0}
-    .open-video:hover{text-decoration:underline}
     .empty-state{display:none;text-align:center;padding:38px 15px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}
     .payment{margin:36px 0 44px;padding:25px;background:linear-gradient(135deg,#192941,#111b2b);border:1px solid #ff7a1a38;border-radius:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
     .payment .section-label{margin-bottom:6px}
@@ -205,7 +202,6 @@
     .is-soon{opacity:.6;cursor:default;pointer-events:none}
     .thumb-soon{position:absolute;top:30px;left:10px;right:10px;background:rgba(8,14,24,.86);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;color:#ffd0a8;text-align:center}
     .watch-btn:disabled{background:#2a3546;border-color:#2a3546;color:#aab4c5;cursor:default}
-    .open-video[hidden]{display:none!important}
   </style>
 </head>
 <body>
@@ -417,15 +413,7 @@
 
         const videoLabel = document.createElement("div");
         videoLabel.className = "lesson-video-label";
-        videoLabel.textContent = lesson.videos.length > 1 ? video.label : "▶ Assistir vídeo";
-        const open = document.createElement("a");
-        open.className = "open-video";
-        open.href = "https://www.youtube.com/watch?v=" + video.id;
-        open.target = "_blank";
-        open.rel = "noopener noreferrer";
-        open.textContent = "Abrir no YouTube ↗";
-
-        function playVideo() {
+        videoLabel.textContent = lesson.videos.length > 1 ? video.label : "▶ Assistir vídeo";function playVideo() {
           if (thumb.classList.contains("playing")) return;
           thumb.classList.add("playing");
           const iframe = document.createElement("iframe");
@@ -444,7 +432,7 @@
             playVideo();
           }
         });
-        videoItem.append(thumb, videoLabel, open);
+        videoItem.append(thumb, videoLabel);
         videoGrid.appendChild(videoItem);
       });
 
