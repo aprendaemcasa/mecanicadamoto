@@ -276,7 +276,9 @@ section .wrap>.kicker{display:block;text-align:center}section .wrap>h2{text-alig
 
 <script>
 // Coloque aqui o link do checkout da Wiapy quando o produto estiver criado.
-const CHECKOUT = "https://pay.wiapy.com/oJMQChUv91O";
+const CHECKOUT = "";
+// Vendas pausadas: o produto da Wiapy virou o Pão de Queijo Recheado.
+document.querySelectorAll('.buy').forEach(b=>{b.textContent='Vendas pausadas no momento';b.removeAttribute('href');b.style.opacity='.6';b.style.pointerEvents='none'});
 {
  const sticky=document.querySelector('.sticky');
  const vis=new Set();
